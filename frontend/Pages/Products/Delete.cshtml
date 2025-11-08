@@ -1,0 +1,40 @@
+@page "{id:int}"
+@model frontend.Pages.Products.DeleteModel
+
+<h1>Delete Product</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<p>Are you sure you want to delete <strong>@Model.Product?.Name</strong>?</p>
+
+<form id="deleteForm" method="post">
+    <button type="button" id="deleteButton" class="btn btn-danger">Yes, Delete</button>
+    <a href="/Products/Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.getElementById('deleteButton').addEventListener('click', function (e) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to undo this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'No, cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('deleteForm').submit();
+                }
+            });
+        });
+    </script>
+}

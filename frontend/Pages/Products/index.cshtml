@@ -1,0 +1,26 @@
+@page
+@model frontend.Pages.Products.IndexModel
+<h1>Products</h1>
+
+<a class="btn btn-primary" href="/Products/Create">Add Product</a>
+
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>Color</th><th>Price</th><th>Category</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model.Products ?? [])
+    {
+        <tr>
+            <td>@p.Name</td>
+            <td>@p.Color</td>
+            <td>@p.Price</td>
+            <td>@p.Category?.Name</td>
+            <td>
+                <a href="/Products/Edit/@p.Id">Edit</a> |
+                <a href="/Products/Delete/@p.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

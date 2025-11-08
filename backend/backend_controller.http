@@ -1,0 +1,73 @@
+@backend_controller_HostAddress = http://localhost:5270
+
+### ---------- CATEGORY CRUD ----------
+### kita akan bermula dengan senarai dahulu . click send request untuk melihat hasilnya
+### anda ihat apa di bawah query nya ..
+### Get all categories
+GET {{backend_controller_HostAddress}}/api/categories
+Accept: application/json
+
+### Get category by ID
+### la kita cuba tukar id kepada 5
+GET {{backend_controller_HostAddress}}/api/categories/5
+Accept: application/json
+
+### Create new category
+### la kita cuba tambah category baru 
+POST {{backend_controller_HostAddress}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "SWC4333- belajar web api "
+}
+
+### Update category
+### la kita update pulak id 10 
+PUT {{backend_controller_HostAddress}}/api/categories/10
+Content-Type: application/json
+
+{
+  "id": 10,
+  "name": "SWC4333- belajar web api. bukan  swc 3633?"
+}
+
+### Delete category
+### la kita hapuskan 10
+DELETE {{backend_controller_HostAddress}}/api/categories/10
+
+
+### ---------- PRODUCT CRUD ----------
+
+### Get all products
+GET {{backend_controller_HostAddress}}/api/products
+Accept: application/json
+
+### Get product by ID
+GET {{backend_controller_HostAddress}}/api/products/1
+Accept: application/json
+
+### Create new product
+POST {{backend_controller_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "color": "Silver",
+  "price": 999.99,
+  "categoryId": 1
+}
+
+### Update product
+PUT {{backend_controller_HostAddress}}/api/products/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Updated Laptop",
+  "color": "Black",
+  "price": 899.99,
+  "categoryId": 1
+}
+
+### Delete product
+DELETE {{backend_controller_HostAddress}}/api/products/1

@@ -1,0 +1,142 @@
+@page
+@model frontend.Pages.ReportModel
+@using System.Linq
+@{
+ViewData["Title"] = "Reports Dashboard";
+}
+
+<h1 class="mb-4">Reporting Dashboard</h1>
+
+<style>
+    .css-bar-chart {
+        /* Grid container for labels (150px) and bars (1fr) */
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 15px 10px;
+        padding: 20px 0;
+        align-items: center;
+    }
+    .bar-container {
+        height: 25px;
+        background-color: #e9ecef; /* Light gray background */
+        border-radius: 4px;
+        position: relative;
+    }
+    .bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 0.5s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding-right: 8px;
+        color: white;
+        font-weight: bold;
+        font-size: 0.85em;
+        min-width: 25px; /* Ensures the count number is always visible */
+    }
+    /* Specific colors for each chart */
+    .bar-price { background-color: #dc3545; } /* Bootstrap Danger Red */
+    .bar-count { background-color: #198754; } /* Bootstrap Success Green */
+</style>
+
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h3 class="mb-0">📈 Product Price Report (Max Price: @Model.MaxPrice.ToString("C2"))</h3>
+            </div>
+            <div class="card-body">
+                @if (Model.ProductReports != null && Model.MaxPrice > 0)
+                {
+                <div class="css-bar-chart">
+                    @foreach (var item in Model.ProductReports.OrderByDescending(p => p.Price))
+                    {
+                    var percentage = (int)Math.Round((double)item.Price * 100 / (double)Model.MaxPrice);
+                    <div class="text-end fw-bold">@item.Product</div>
+
+                    <div class="bar-container" title="@item.Price.ToString("C2")">
+                        <div class="bar-fill bar-price" style="width: @percentage%;">
+                            @item.Price.ToString("C0")
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+                else
+                {
+                <p class="text-center text-muted">No product price data available.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mt-5 mb-3">📋 Product Details</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+        <tr>
+            <th>Category</th>
+            <th>Product</th>
+            <th>Price</th>
+        </tr>
+        </thead>
+        <tbody>
+        @if (Model.ProductReports != null && Model.ProductReports.Count > 0)
+        {
+        @foreach (var item in Model.ProductReports)
+        {
+        <tr>
+            <td>**@item.Category**</td>
+            <td>@item.Product</td>
+            <td class="fw-bold">@item.Price.ToString("C2")</td>
+        </tr>
+        }
+        }
+        else
+        {
+        <tr>
+            <td colspan="3" class="text-center text-muted">No product data available.</td>
+        </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<div class="row mt-5 mb-5">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0">📊 Category Product Counts (Max Count: @Model.MaxCategoryCount)</h3>
+            </div>
+            <div class="card-body">
+                @if (Model.StatisticByProducts != null && Model.MaxCategoryCount > 0)
+                {
+                <div class="css-bar-chart">
+                    @foreach (var stat in Model.StatisticByProducts.OrderByDescending(s => s.Count))
+                    {
+                    // Calculate width percentage relative to the MaxCategoryCount
+                    var percentage = (int)Math.Round((double)stat.Count * 100 / Model.MaxCategoryCount);
+
+                    <div class="text-end fw-bold">@stat.Category</div>
+
+                    <div class="bar-container" title="@stat.Count products">
+                        <div class="bar-fill bar-count" style="width: @percentage%;">
+                            @stat.Count
+                        </div>
+                    </div>
+                    }
+                </div>
+                }
+                else
+                {
+                <p class="text-center text-muted">No category statistics available.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+}

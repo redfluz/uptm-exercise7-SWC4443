@@ -1,0 +1,45 @@
+@page "{id:int}"
+@model frontend.Pages.Categories.EditModel
+
+<h1>Edit Category</h1>
+
+@if (TempData["message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["message"]
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<form method="post" id="editCategoryForm">
+    <input type="hidden" name="Category.Id" value="@Model.Category.Id" />
+
+    <div class="form-group">
+        <label for="categoryName">Name</label>
+        <input id="categoryName" name="Category.Name" value="@Model.Category.Name" class="form-control" />
+        <span id="nameError" class="text-danger" style="display:none;">Name is required.</span>
+    </div>
+
+    <button type="button" id="saveButton" class="btn btn-success mt-2">Save</button>
+    <a href="/Categories/Index" class="btn btn-secondary mt-2">Cancel</a>
+</form>
+
+<script>
+    document.getElementById('saveButton').addEventListener('click', function () {
+        const nameInput = document.getElementById('categoryName');
+        const errorSpan = document.getElementById('nameError');
+
+        if (nameInput.value.trim() === '') {
+            errorSpan.style.display = 'inline';
+            nameInput.focus();
+        } else {
+            errorSpan.style.display = 'none';
+            document.getElementById('editCategoryForm').submit();
+        }
+    });
+</script>

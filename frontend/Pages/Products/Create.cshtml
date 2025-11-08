@@ -1,0 +1,35 @@
+@page
+@model frontend.Pages.Products.CreateModel
+<h1>Add Product</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+<form method="post">
+    <div class="form-group">
+        <label>Name</label>
+        <input asp-for="Product.Name" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Color</label>
+        <input asp-for="Product.Color" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Price</label>
+        <input asp-for="Product.Price" class="form-control" />
+    </div>
+    <div class="form-group">
+        <label>Category</label>
+        <select asp-for="Product.CategoryId" class="form-control">
+            @foreach (var c in Model.Categories ?? [])
+            {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit" class="btn btn-success mt-2">Save</button>
+</form>

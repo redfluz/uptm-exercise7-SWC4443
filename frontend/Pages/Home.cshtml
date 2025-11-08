@@ -1,0 +1,11 @@
+@page
+@model Microsoft.AspNetCore.Mvc.RazorPages.PageModel
+@{
+    ViewData["Title"] = "Home";
+}
+<h1>Welcome to Our Store</h1>
+<p>Explore our products and categories.</p>
+<ul>
+    <li><a asp-page="/Products/Index">View Products</a></li>
+    <li><a asp-page="/Categories/Index">View Categories</a></li>
+</ul>

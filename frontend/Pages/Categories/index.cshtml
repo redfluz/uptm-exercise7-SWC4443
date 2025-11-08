@@ -1,0 +1,23 @@
+@page
+@model frontend.Pages.Categories.IndexModel
+@{
+    ViewData["Title"] = "Categories";
+}
+<h1>Categories</h1>
+<a class="btn btn-primary" href="/Categories/Create">Add Category</a>
+
+<table class="table">
+    <thead><tr><th>Name</th><th>Actions</th></tr></thead>
+    <tbody>
+    @foreach (var c in Model.Categories ?? [])
+    {
+        <tr>
+            <td>@c.Name</td>
+            <td>
+                <a href="/Categories/Edit/@c.Id">Edit</a> |
+                <a href="/Categories/Delete/@c.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
